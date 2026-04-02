@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DUYOG - Harmony Between Farm & Culture</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍓</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --crimson: #C41E3A;
+    --crimson-dark: #9B1B30;
+    --forest: #2D5016;
+    --forest-light: #4A7C28;
+    --cream: #FFF8F0;
+    --warm-white: #FFFDF9;
+    --gold: #D4A843;
+    --charcoal: #1A1A1A;
+    --slate: #4A4A4A;
+    --mist: #F0EDE8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    color: var(--charcoal);
+    background: var(--warm-white);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ---- NAV ---- */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    padding: 1.25rem 3rem;
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(255,253,249,0.92);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+    transition: all 0.3s;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem; font-weight: 700;
+    color: var(--crimson);
+    letter-spacing: -0.5px;
+  }
+  .nav-logo span { color: var(--forest); }
+  .nav-links { display: flex; gap: 2.5rem; align-items: center; }
+  .nav-links a {
+    text-decoration: none; color: var(--slate);
+    font-size: 0.875rem; font-weight: 500;
+    letter-spacing: 0.03em; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--crimson); }
+  .nav-cta {
+    background: var(--crimson) !important; color: white !important;
+    padding: 0.65rem 1.6rem; border-radius: 100px;
+    font-weight: 600 !important; transition: all 0.3s !important;
+  }
+  .nav-cta:hover { background: var(--crimson-dark) !important; transform: translateY(-1px); }
+
+  /* ---- HERO ---- */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: url('https://images.unsplash.com/photo-1580674285054-bed31e145f59?w=1920&q=85') center/cover;
+  }
+  .hero-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(26,26,26,0.7) 0%, rgba(45,80,22,0.5) 50%, rgba(196,30,58,0.3) 100%);
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    max-width: 720px;
+    padding: 0 3rem;
+    margin-top: 2rem;
+  }
+  .hero-tag {
+    display: inline-block;
+    font-size: 0.75rem; font-weight: 600;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    padding: 0.4rem 1rem;
+    border: 1px solid rgba(212,168,67,0.4);
+    border-radius: 100px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 6vw, 5rem);
+    font-weight: 700;
+    color: white;
+    line-height: 1.08;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+  .hero p {
+    font-size: 1.15rem;
+    color: rgba(255,255,255,0.85);
+    line-height: 1.7;
+    max-width: 540px;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+  }
+  .hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: var(--crimson);
+    color: white; text-decoration: none;
+    padding: 1rem 2.2rem;
+    border-radius: 100px;
+    font-weight: 600; font-size: 0.95rem;
+    transition: all 0.3s;
+    border: none; cursor: pointer;
+  }
+  .btn-primary:hover { background: var(--crimson-dark); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(196,30,58,0.3); }
+  .btn-secondary {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(10px);
+    color: white; text-decoration: none;
+    padding: 1rem 2.2rem;
+    border-radius: 100px;
+    font-weight: 500; font-size: 0.95rem;
+    border: 1px solid rgba(255,255,255,0.25);
+    transition: all 0.3s;
+  }
+  .btn-secondary:hover { background: rgba(255,255,255,0.2); }
+
+  /* ---- STATS RIBBON ---- */
+  .stats {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    background: var(--charcoal);
+    padding: 3.5rem 3rem;
+  }
+  .stat { text-align: center; }
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem; font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.8rem; font-weight: 500;
+    color: rgba(255,255,255,0.6);
+    letter-spacing: 0.08em; text-transform: uppercase;
+    margin-top: 0.5rem;
+  }
+
+  /* ---- SECTION BASE ---- */
+  section { padding: 7rem 3rem; }
+  .section-inner { max-width: 1200px; margin: 0 auto; }
+  .section-tag {
+    font-size: 0.7rem; font-weight: 700;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--crimson);
+    margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    color: var(--charcoal);
+    line-height: 1.15;
+    margin-bottom: 1.25rem;
+  }
+  .section-subtitle {
+    font-size: 1.05rem; color: var(--slate);
+    line-height: 1.7; max-width: 560px;
+    font-weight: 300;
+  }
+
+  /* ---- PROBLEM ---- */
+  .problem { background: var(--mist); }
+  .problem-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    margin-top: 3rem;
+    align-items: center;
+  }
+  .problem-card {
+    background: white;
+    border-radius: 16px;
+    padding: 2rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    display: flex; gap: 1.25rem;
+    align-items: flex-start;
+    transition: transform 0.3s;
+  }
+  .problem-card:hover { transform: translateY(-3px); }
+  .problem-icon {
+    width: 48px; height: 48px; flex-shrink: 0;
+    background: linear-gradient(135deg, var(--crimson), var(--crimson-dark));
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+  }
+  .problem-card h3 {
+    font-size: 1rem; font-weight: 700;
+    margin-bottom: 0.4rem;
+  }
+  .problem-card p {
+    font-size: 0.9rem; color: var(--slate);
+    line-height: 1.6;
+  }
+  .problem-image {
+    border-radius: 20px;
+    overflow: hidden;
+    aspect-ratio: 4/5;
+  }
+  .problem-image img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+  }
+
+  /* ---- SOLUTION ---- */
+  .solution-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: 3.5rem;
+  }
+  .sol-card {
+    background: var(--cream);
+    border-radius: 20px;
+    padding: 2.5rem 2rem;
+    border: 1px solid rgba(0,0,0,0.04);
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .sol-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--crimson), var(--gold));
+    transform: scaleX(0);
+    transition: transform 0.4s;
+  }
+  .sol-card:hover::before { transform: scaleX(1); }
+  .sol-card:hover { transform: translateY(-4px); box-shadow: 0 20px 60px rgba(0,0,0,0.08); }
+  .sol-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem; font-weight: 700;
+    color: rgba(196,30,58,0.12);
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+  .sol-card h3 {
+    font-size: 1.1rem; font-weight: 700;
+    margin-bottom: 0.6rem;
+  }
+  .sol-card p {
+    font-size: 0.9rem; color: var(--slate);
+    line-height: 1.65;
+  }
+
+  /* ---- EXPERIENCE ---- */
+  .experience { background: var(--charcoal); color: white; }
+  .experience .section-tag { color: var(--gold); }
+  .experience .section-title { color: white; }
+  .experience .section-subtitle { color: rgba(255,255,255,0.6); }
+  .exp-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 4rem;
+    margin-top: 3.5rem;
+    align-items: center;
+  }
+  .exp-image {
+    border-radius: 20px;
+    overflow: hidden;
+    aspect-ratio: 16/10;
+  }
+  .exp-image img { width: 100%; height: 100%; object-fit: cover; }
+  .exp-steps { display: flex; flex-direction: column; gap: 1.5rem; }
+  .exp-step {
+    display: flex; gap: 1.25rem; align-items: flex-start;
+    padding: 1.25rem;
+    border-radius: 12px;
+    transition: background 0.3s;
+  }
+  .exp-step:hover { background: rgba(255,255,255,0.05); }
+  .exp-step-num {
+    width: 36px; height: 36px; flex-shrink: 0;
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.85rem; font-weight: 700;
+    color: var(--gold);
+  }
+  .exp-step h4 { font-size: 0.95rem; font-weight: 600; margin-bottom: 0.3rem; }
+  .exp-step p { font-size: 0.85rem; color: rgba(255,255,255,0.55); line-height: 1.6; }
+
+  /* ---- IMPACT ---- */
+  .impact-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: 3.5rem;
+  }
+  .impact-card {
+    text-align: center;
+    padding: 3rem 2rem;
+    background: linear-gradient(145deg, var(--forest), var(--forest-light));
+    border-radius: 20px;
+    color: white;
+    transition: transform 0.3s;
+  }
+  .impact-card:hover { transform: translateY(-4px); }
+  .impact-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem; font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+  .impact-label {
+    font-size: 0.95rem; font-weight: 500;
+    margin-bottom: 0.75rem;
+  }
+  .impact-desc {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.5;
+  }
+
+  /* ---- TESTIMONIAL ---- */
+  .testimonial {
+    background: var(--cream);
+    text-align: center;
+  }
+  .testimonial blockquote {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    font-style: italic;
+    color: var(--charcoal);
+    line-height: 1.5;
+    max-width: 800px;
+    margin: 0 auto 2rem;
+  }
+  .testimonial cite {
+    font-style: normal;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    color: var(--slate);
+    font-weight: 500;
+  }
+
+  /* ---- CTA ---- */
+  .cta {
+    background: linear-gradient(135deg, var(--crimson) 0%, var(--crimson-dark) 100%);
+    text-align: center;
+    color: white;
+    padding: 6rem 3rem;
+  }
+  .cta h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    margin-bottom: 1rem;
+  }
+  .cta p {
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.8);
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+  }
+  .btn-white {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: white;
+    color: var(--crimson);
+    padding: 1rem 2.5rem;
+    border-radius: 100px;
+    font-weight: 700; font-size: 1rem;
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+  .btn-white:hover { transform: translateY(-2px); box-shadow: 0 10px 40px rgba(0,0,0,0.2); }
+
+  /* ---- FOOTER ---- */
+  footer {
+    background: var(--charcoal);
+    color: rgba(255,255,255,0.5);
+    padding: 3rem;
+    text-align: center;
+    font-size: 0.8rem;
+  }
+  footer a { color: var(--gold); text-decoration: none; }
+
+  /* ---- RESPONSIVE ---- */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .stats { grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+    .problem-grid, .exp-grid { grid-template-columns: 1fr; }
+    .solution-grid, .impact-grid { grid-template-columns: 1fr; }
+    .hero-content { padding: 0 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">DUYOG<span>.</span></div>
+  <div class="nav-links">
+    <a href="#problem">Problem</a>
+    <a href="#solution">Solution</a>
+    <a href="#experience">Experience</a>
+    <a href="#impact">Impact</a>
+    <a href="#" class="nav-cta">Join Waitlist</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Agritourism &middot; Culture &middot; Livelihood</div>
+    <h1>Where Harvests<br>Meet <em>Harmony</em></h1>
+    <p>DUYOG transforms Philippine highland strawberry farms into bookable cultural destinations, connecting travellers with authentic Cordilleran heritage while tripling farmer income.</p>
+    <div class="hero-buttons">
+      <a href="#" class="btn-primary">Book an Experience &rarr;</a>
+      <a href="#solution" class="btn-secondary">Learn How It Works</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat">
+    <div class="stat-number">12K+</div>
+    <div class="stat-label">Farmers in Benguet</div>
+  </div>
+  <div class="stat">
+    <div class="stat-number">73%</div>
+    <div class="stat-label">Below Fair Income</div>
+  </div>
+  <div class="stat">
+    <div class="stat-number">2.1M</div>
+    <div class="stat-label">Domestic Tourists/Year</div>
+  </div>
+  <div class="stat">
+    <div class="stat-number">3x</div>
+    <div class="stat-label">Income Uplift Target</div>
+  </div>
+</div>
+
+<!-- PROBLEM -->
+<section class="problem" id="problem">
+  <div class="section-inner">
+    <div class="section-tag">The Problem</div>
+    <div class="section-title">Rich Heritage,<br>Struggling Livelihoods</div>
+    <div class="section-subtitle">Highland farmers grow world-class strawberries but capture a fraction of the value. Their cultural heritage goes unmonetised while tourists crave authenticity.</div>
+    <div class="problem-grid">
+      <div>
+        <div class="problem-card" style="margin-bottom:1.25rem;">
+          <div class="problem-icon">📉</div>
+          <div>
+            <h3>Price Volatility</h3>
+            <p>Strawberry farmgate prices swing 40% seasonally. Middlemen capture most margin, leaving farmers with PHP 15-25/kg on berries that retail at PHP 120+.</p>
+          </div>
+        </div>
+        <div class="problem-card" style="margin-bottom:1.25rem;">
+          <div class="problem-icon">🎭</div>
+          <div>
+            <h3>Cultural Erosion</h3>
+            <p>Ibaloi and Kankanaey traditions are fading as younger generations migrate to cities. No infrastructure exists to make heritage economically viable.</p>
+          </div>
+        </div>
+        <div class="problem-card">
+          <div class="problem-icon">🚫</div>
+          <div>
+            <h3>No Booking Infrastructure</h3>
+            <p>Farmers have no way to package, price, or market experiential visits. Tourists arrive unstructured, spend little, and leave no reviews.</p>
+          </div>
+        </div>
+      </div>
+      <div class="problem-image">
+        <img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=800&q=80" alt="Philippine highland farming terraces" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+<section class="solution" id="solution">
+  <div class="section-inner">
+    <div class="section-tag">The Solution</div>
+    <div class="section-title">Farm Stays That<br>Fund Futures</div>
+    <div class="section-subtitle">DUYOG gives farmers a complete toolkit: a booking platform, hospitality training, and a physical experience kit that turns any farm into a destination.</div>
+    <div class="solution-grid">
+      <div class="sol-card">
+        <div class="sol-number">01</div>
+        <h3>Booking Platform</h3>
+        <p>Mobile-first web app with GCash and card payments. Tourists browse farms, pick dates, and book curated cultural harvest experiences in two taps.</p>
+      </div>
+      <div class="sol-card">
+        <div class="sol-number">02</div>
+        <h3>Farmer Training</h3>
+        <p>Twelve-week blended programme covering hospitality, food safety, storytelling, and digital literacy. Delivered in Ibaloi and Filipino.</p>
+      </div>
+      <div class="sol-card">
+        <div class="sol-number">03</div>
+        <h3>Experience Kit</h3>
+        <p>Solar string lights, bamboo seating, Bluetooth audio, branded signage, and strawberry welcome packs. Everything a farm needs to host, in one box.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="experience" id="experience">
+  <div class="section-inner">
+    <div class="section-tag">The Journey</div>
+    <div class="section-title">One Afternoon,<br>Five Memories</div>
+    <div class="section-subtitle">Every DUYOG experience follows a curated flow designed with farmers and cultural leaders.</div>
+    <div class="exp-grid">
+      <div class="exp-image">
+        <img src="https://images.unsplash.com/photo-1595855759920-86582396756a?w=1000&q=80" alt="Strawberry harvest experience" loading="lazy">
+      </div>
+      <div class="exp-steps">
+        <div class="exp-step">
+          <div class="exp-step-num">1</div>
+          <div>
+            <h4>Welcome &amp; Weave</h4>
+            <p>Guests receive a hand-woven welcome basket and learn the story of the farm family over traditional ginger tea.</p>
+          </div>
+        </div>
+        <div class="exp-step">
+          <div class="exp-step-num">2</div>
+          <div>
+            <h4>Harvest Hour</h4>
+            <p>Pick strawberries alongside the farmer, learning cultivation techniques passed through generations.</p>
+          </div>
+        </div>
+        <div class="exp-step">
+          <div class="exp-step-num">3</div>
+          <div>
+            <h4>Cultural Performance</h4>
+            <p>An Ibaloi harvest hymn performed live under the open sky, with stories woven between verses.</p>
+          </div>
+        </div>
+        <div class="exp-step">
+          <div class="exp-step-num">4</div>
+          <div>
+            <h4>Farm-to-Table Feast</h4>
+            <p>Seasonal Cordilleran dishes prepared with ingredients picked that same afternoon.</p>
+          </div>
+        </div>
+        <div class="exp-step">
+          <div class="exp-step-num">5</div>
+          <div>
+            <h4>Moonlit Farewell</h4>
+            <p>As the sun sets, solar lights illuminate the terraces. Guests leave with preserves, photos, and a story.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section class="impact" id="impact">
+  <div class="section-inner">
+    <div class="section-tag">Projected Impact</div>
+    <div class="section-title">Numbers That<br>Change Lives</div>
+    <div class="section-subtitle">Modelled on Year 3 with 120 partner farms across the Cordillera region.</div>
+    <div class="impact-grid">
+      <div class="impact-card">
+        <div class="impact-number">3.2x</div>
+        <div class="impact-label">Average Income Uplift</div>
+        <div class="impact-desc">Farmers move from PHP 8K/month to PHP 25K+ through combined produce and experience revenue.</div>
+      </div>
+      <div class="impact-card">
+        <div class="impact-number">45K</div>
+        <div class="impact-label">Guests Per Year</div>
+        <div class="impact-desc">Domestic and international travellers booked through the DUYOG platform across 120 farms.</div>
+      </div>
+      <div class="impact-card">
+        <div class="impact-number">8</div>
+        <div class="impact-label">Cultural Traditions Preserved</div>
+        <div class="impact-desc">Ibaloi and Kankanaey musical, culinary, and craft traditions actively performed and taught.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section class="testimonial">
+  <div class="section-inner">
+    <div class="section-tag">From The Field</div>
+    <blockquote>"Before DUYOG, I sold berries for almost nothing. Now families come to hear my grandmother's songs and leave with full hearts. My farm finally supports my family."</blockquote>
+    <cite>Maria Santos, Partner Farmer, La Trinidad</cite>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <h2>Bring Harmony to<br>Highland Farming</h2>
+  <p>Join our pilot programme launching Q3 2026 in La Trinidad, Benguet.</p>
+  <a href="#" class="btn-white">Apply as a Partner Farm &rarr;</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>DUYOG Social Enterprise &middot; Baguio City, Philippines &middot; <a href="#">hello@duyog.ph</a></p>
+  <p style="margin-top:0.5rem;">&copy; 2026 DUYOG. All rights reserved. Built with purpose in the Cordilleras.</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DUYOG - Investor Pitch</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍓</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --crimson: #C41E3A;
+    --crimson-dark: #9B1B30;
+    --forest: #2D5016;
+    --forest-light: #4A7C28;
+    --cream: #FFF8F0;
+    --warm-white: #FFFDF9;
+    --gold: #D4A843;
+    --charcoal: #1A1A1A;
+    --slate: #4A4A4A;
+    --mist: #F0EDE8;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: #000;
+    color: white;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ---- SLIDE SYSTEM ---- */
+  .deck { position: relative; width: 100vw; height: 100vh; }
+  .slide {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.6s ease, transform 0.6s ease;
+    transform: scale(0.98);
+    overflow: hidden;
+  }
+  .slide.active {
+    opacity: 1; pointer-events: all;
+    transform: scale(1);
+  }
+  .slide-inner {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    padding: 4rem;
+    position: relative;
+  }
+
+  /* ---- BACKGROUNDS ---- */
+  .bg-dark { background: var(--charcoal); }
+  .bg-crimson { background: linear-gradient(135deg, var(--crimson), var(--crimson-dark)); }
+  .bg-forest { background: linear-gradient(135deg, var(--forest), var(--forest-light)); }
+  .bg-cream { background: var(--cream); color: var(--charcoal); }
+  .bg-black { background: #000; }
+  .bg-image {
+    background-size: cover; background-position: center;
+    position: relative;
+  }
+  .bg-image::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: rgba(0,0,0,0.55);
+  }
+  .bg-image .slide-inner { position: relative; z-index: 2; }
+
+  /* ---- TYPOGRAPHY ---- */
+  .mega {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 7vw, 6rem);
+    font-weight: 700; line-height: 1.05;
+  }
+  .hero-number {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(5rem, 14vw, 12rem);
+    font-weight: 700; line-height: 0.9;
+    color: var(--gold);
+  }
+  .subtitle {
+    font-size: clamp(1rem, 2vw, 1.4rem);
+    font-weight: 300; line-height: 1.6;
+    max-width: 600px;
+    opacity: 0.75;
+  }
+  .tag {
+    font-size: 0.7rem; font-weight: 700;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+  }
+  .tag-light { color: rgba(255,255,255,0.5); }
+  .em-gold { color: var(--gold); }
+  .em-crimson { color: var(--crimson); }
+
+  /* ---- LAYOUT HELPERS ---- */
+  .center-col {
+    display: flex; flex-direction: column;
+    align-items: center; text-align: center;
+    gap: 1.5rem;
+    max-width: 900px;
+  }
+  .left-col {
+    display: flex; flex-direction: column;
+    align-items: flex-start; text-align: left;
+    gap: 1.5rem;
+    max-width: 700px;
+  }
+  .split {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4rem; width: 100%; max-width: 1200px;
+    align-items: center;
+  }
+  .split-img {
+    border-radius: 20px; overflow: hidden;
+    aspect-ratio: 4/3;
+  }
+  .split-img img { width: 100%; height: 100%; object-fit: cover; }
+
+  /* ---- DATA VIS: BAR CHART ---- */
+  .bar-chart {
+    display: flex; align-items: flex-end;
+    gap: 2rem; height: 280px;
+    margin-top: 2rem;
+  }
+  .bar-group { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; }
+  .bar {
+    width: 80px;
+    border-radius: 8px 8px 0 0;
+    transition: height 1s ease;
+    position: relative;
+  }
+  .bar-label {
+    font-size: 0.75rem; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.1em;
+    opacity: 0.6;
+  }
+  .bar-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; font-weight: 700;
+  }
+
+  /* ---- DATA VIS: METRIC ROW ---- */
+  .metric-row {
+    display: flex; gap: 3rem;
+    margin-top: 2rem;
+  }
+  .metric {
+    text-align: center;
+  }
+  .metric-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem; font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .metric-label {
+    font-size: 0.8rem; font-weight: 500;
+    opacity: 0.6; margin-top: 0.4rem;
+    text-transform: uppercase; letter-spacing: 0.08em;
+  }
+
+  /* ---- PROGRESS BAR VIS ---- */
+  .progress-bars { width: 100%; max-width: 500px; margin-top: 2rem; }
+  .progress-item { margin-bottom: 1.5rem; }
+  .progress-header {
+    display: flex; justify-content: space-between;
+    font-size: 0.85rem; font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+  .progress-track {
+    height: 8px; background: rgba(255,255,255,0.1);
+    border-radius: 100px; overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%; border-radius: 100px;
+    background: linear-gradient(90deg, var(--crimson), var(--gold));
+    transition: width 1.2s ease;
+  }
+  .bg-cream .progress-track { background: rgba(0,0,0,0.08); }
+
+  /* ---- TIMELINE ---- */
+  .timeline {
+    display: flex; gap: 0; margin-top: 2rem;
+    width: 100%; max-width: 900px;
+  }
+  .tl-item {
+    flex: 1; text-align: center; position: relative;
+    padding-top: 2rem;
+  }
+  .tl-item::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px; background: rgba(255,255,255,0.15);
+  }
+  .tl-item::after {
+    content: '';
+    position: absolute; top: -5px; left: 50%;
+    transform: translateX(-50%);
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--gold);
+  }
+  .tl-phase {
+    font-size: 0.65rem; font-weight: 700;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.3rem;
+  }
+  .tl-title { font-size: 0.95rem; font-weight: 700; }
+  .tl-desc {
+    font-size: 0.75rem; opacity: 0.5;
+    margin-top: 0.3rem; line-height: 1.4;
+  }
+
+  /* ---- GRID CARDS ---- */
+  .card-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem; margin-top: 2rem;
+    width: 100%; max-width: 1000px;
+  }
+  .pitch-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    padding: 2rem;
+    transition: all 0.3s;
+  }
+  .pitch-card:hover { background: rgba(255,255,255,0.1); transform: translateY(-3px); }
+  .pitch-card h3 { font-size: 1rem; margin-bottom: 0.5rem; }
+  .pitch-card p { font-size: 0.85rem; opacity: 0.6; line-height: 1.5; }
+  .bg-cream .pitch-card {
+    background: white;
+    border: 1px solid rgba(0,0,0,0.06);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  .bg-cream .pitch-card p { opacity: 0.7; }
+
+  /* ---- LESSONS LEARNED ---- */
+  .lessons-list {
+    list-style: none;
+    max-width: 700px;
+    margin-top: 1.5rem;
+  }
+  .lessons-list li {
+    display: flex; align-items: flex-start; gap: 1rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    font-size: 1rem;
+    line-height: 1.6;
+    opacity: 0;
+    animation: fadeInUp 0.5s forwards;
+  }
+  .lessons-list li:nth-child(1) { animation-delay: 0.2s; }
+  .lessons-list li:nth-child(2) { animation-delay: 0.4s; }
+  .lessons-list li:nth-child(3) { animation-delay: 0.6s; }
+  .lessons-list li:nth-child(4) { animation-delay: 0.8s; }
+  .lessons-list li:nth-child(5) { animation-delay: 1.0s; }
+  .lessons-list li:nth-child(6) { animation-delay: 1.2s; }
+  .lessons-list li:nth-child(7) { animation-delay: 1.4s; }
+  .lesson-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; font-weight: 700;
+    color: var(--gold);
+    flex-shrink: 0;
+    width: 2rem;
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ---- PROGRESSIVE REVEAL ---- */
+  .reveal-item {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  .slide.active .reveal-item { opacity: 1; transform: translateY(0); }
+  .slide.active .reveal-item:nth-child(1) { transition-delay: 0.1s; }
+  .slide.active .reveal-item:nth-child(2) { transition-delay: 0.3s; }
+  .slide.active .reveal-item:nth-child(3) { transition-delay: 0.5s; }
+  .slide.active .reveal-item:nth-child(4) { transition-delay: 0.7s; }
+  .slide.active .reveal-item:nth-child(5) { transition-delay: 0.9s; }
+
+  /* ---- NAVIGATION ---- */
+  .slide-nav {
+    position: fixed; bottom: 2rem;
+    left: 50%; transform: translateX(-50%);
+    display: flex; gap: 0.5rem; z-index: 100;
+    background: rgba(0,0,0,0.4);
+    backdrop-filter: blur(20px);
+    padding: 0.75rem 1.25rem;
+    border-radius: 100px;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+  .dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.25);
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .dot.active {
+    background: var(--gold);
+    width: 28px;
+    border-radius: 100px;
+  }
+  .slide-counter {
+    position: fixed; top: 2rem; right: 3rem;
+    font-size: 0.75rem; font-weight: 600;
+    color: rgba(255,255,255,0.4);
+    z-index: 100;
+    letter-spacing: 0.1em;
+  }
+  .key-hint {
+    position: fixed; bottom: 2rem; right: 3rem;
+    font-size: 0.65rem;
+    color: rgba(255,255,255,0.25);
+    z-index: 100;
+  }
+</style>
+</head>
+<body>
+
+<div class="deck" id="deck">
+
+  <!-- SLIDE 1: TITLE -->
+  <div class="slide active bg-image" style="background-image: url('https://images.unsplash.com/photo-1580674285054-bed31e145f59?w=1920&q=85')">
+    <div class="slide-inner">
+      <div class="center-col">
+        <div class="tag reveal-item">Seed Round &middot; $1.5M</div>
+        <h1 class="mega reveal-item">DUYOG</h1>
+        <p class="subtitle reveal-item" style="opacity:0.9">Turning Philippine highland farms into<br>bookable cultural destinations</p>
+        <div class="metric-row reveal-item">
+          <div class="metric"><div class="metric-num">80/20</div><div class="metric-label">Farmer-First Revenue</div></div>
+          <div class="metric"><div class="metric-num">3.2x</div><div class="metric-label">Income Uplift</div></div>
+          <div class="metric"><div class="metric-num">120</div><div class="metric-label">Target Farms Y3</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 2: THE PROBLEM (HERO NUMBER) -->
+  <div class="slide bg-dark">
+    <div class="slide-inner">
+      <div class="center-col">
+        <div class="tag reveal-item">The Problem</div>
+        <div class="hero-number reveal-item">73%</div>
+        <p class="mega reveal-item" style="font-size:clamp(1.5rem,3vw,2.5rem);">of Cordilleran farmers earn<br>below a living wage</p>
+        <p class="subtitle reveal-item">While 2.1 million tourists visit the region annually, farmers capture almost none of that spend. Cultural heritage fades as economic pressure mounts.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 3: VALUE GAP -->
+  <div class="slide bg-black">
+    <div class="slide-inner">
+      <div class="center-col">
+        <div class="tag reveal-item">The Value Gap</div>
+        <h2 class="mega reveal-item" style="font-size:clamp(1.8rem,3.5vw,2.8rem);">Farmers get <span class="em-crimson">PHP 20</span> per kilo.<br>Tourists pay <span class="em-gold">PHP 120</span>.</h2>
+        <div class="bar-chart reveal-item">
+          <div class="bar-group">
+            <div class="bar-value" style="color:var(--crimson)">PHP 20</div>
+            <div class="bar" style="height:47px; background:var(--crimson);"></div>
+            <div class="bar-label">Farmer</div>
+          </div>
+          <div class="bar-group">
+            <div class="bar-value" style="color:rgba(255,255,255,0.4)">PHP 45</div>
+            <div class="bar" style="height:106px; background:rgba(255,255,255,0.15);"></div>
+            <div class="bar-label">Middleman</div>
+          </div>
+          <div class="bar-group">
+            <div class="bar-value" style="color:rgba(255,255,255,0.4)">PHP 55</div>
+            <div class="bar" style="height:130px; background:rgba(255,255,255,0.15);"></div>
+            <div class="bar-label">Retail</div>
+          </div>
+          <div class="bar-group" style="margin-left:3rem;">
+            <div class="bar-value" style="color:var(--gold)">PHP 800</div>
+            <div class="bar" style="height:250px; background:linear-gradient(to top, var(--crimson), var(--gold));"></div>
+            <div class="bar-label">DUYOG Experience</div>
+          </div>
+        </div>
+        <p class="subtitle reveal-item" style="margin-top:1.5rem;">One DUYOG experience per week replaces an entire month of berry sales.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 4: SOLUTION -->
+  <div class="slide bg-image" style="background-image: url('https://images.unsplash.com/photo-1595855759920-86582396756a?w=1920&q=85')">
+    <div class="slide-inner">
+      <div class="center-col">
+        <div class="tag reveal-item">Our Solution</div>
+        <h2 class="mega reveal-item">Platform + Kit + Training</h2>
+        <div class="card-grid reveal-item">
+          <div class="pitch-card">
+            <h3>Book</h3>
+            <p>Mobile-first platform. Browse farms, pick dates, pay via GCash. Two taps to an authentic experience.</p>
+          </div>
+          <div class="pitch-card">
+            <h3>Equip</h3>
+            <p>Physical experience kit: solar lights, bamboo seating, audio, signage. Farm-ready in one delivery.</p>
+          </div>
+          <div class="pitch-card">
+            <h3>Train</h3>
+            <p>12-week hospitality programme in Ibaloi and Filipino. Storytelling, food safety, guest management.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 5: MARKET -->
+  <div class="slide bg-cream">
+    <div class="slide-inner">
+      <div class="split">
+        <div class="left-col">
+          <div class="tag" style="color:var(--crimson);">Market Opportunity</div>
+          <h2 class="mega" style="color:var(--charcoal); font-size:clamp(2rem,4vw,3.5rem);">$4.2B</h2>
+          <p style="font-size:1.1rem; color:var(--slate); line-height:1.7;">Philippine domestic tourism spend on experiential travel, growing 18% YoY. Agritourism is the fastest-growing segment.</p>
+          <div class="progress-bars">
+            <div class="progress-item">
+              <div class="progress-header" style="color:var(--charcoal);">
+                <span>Experiential Travel</span><span>68%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="width:68%;"></div>
+              </div>
+            </div>
+            <div class="progress-item">
+              <div class="progress-header" style="color:var(--charcoal);">
+                <span>Cultural Tourism</span><span>52%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="width:52%;"></div>
+              </div>
+            </div>
+            <div class="progress-item">
+              <div class="progress-header" style="color:var(--charcoal);">
+                <span>Agritourism</span><span>41%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="width:41%;"></div>
+              </div>
+            </div>
+          </div>
+          <p style="font-size:0.75rem; color:var(--slate); opacity:0.5;">% of Filipino millennials who prefer this category (DOT 2025 survey)</p>
+        </div>
+        <div class="split-img">
+          <img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=800&q=80" alt="Agricultural landscape" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 6: BUSINESS MODEL -->
+  <div class="slide bg-dark">
+    <div class="slide-inner">
+      <div class="center-col">
+        <div class="tag reveal-item">Business Model</div>
+        <h2 class="mega reveal-item" style="font-size:clamp(2rem,4vw,3rem);">Simple. Scalable. Fair.</h2>
+        <div class="card-grid reveal-item">
+          <div class="pitch-card">
+            <h3>Platform Fee</h3>
+            <p>20% of each booking. Farmer keeps 80%. Average booking: PHP 2,400 per guest.</p>
+          </div>
+          <div class="pitch-card">
+            <h3>Experience Kit</h3>
+            <p>PHP 25,000 one-time kit fee (subsidised). Includes setup and training enrollment.</p>
+          </div>
+          <div class="pitch-card">
+            <h3>Premium Tier</h3>
+            <p>Corporate retreats and overnight stays. 2x average ticket. Launching Y2.</p>
+          </div>
+        </div>
+        <div class="metric-row reveal-item" style="margin-top:2.5rem;">
+          <div class="metric"><div class="metric-num">PHP 480</div><div class="metric-label">Avg. Platform Rev/Booking</div></div>
+          <div class="metric"><div class="metric-num">62%</div><div class="metric-label">Gross Margin</div></div>
+          <div class="metric"><div class="metric-num">14mo</div><div class="metric-label">Payback Period</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 7: TRACTION & ROADMAP -->
+  <div class="slide bg-forest">
+    <div class="slide-inner">
+      <div class="center-col">
+        <div class="tag reveal-item">Traction &amp; Roadmap</div>
+        <h2 class="mega reveal-item" style="font-size:clamp(1.8rem,3.5vw,2.8rem);">From pilot to province</h2>
+        <div class="timeline reveal-item">
+          <div class="tl-item">
+            <div class="tl-phase">Q3 2026</div>
+            <div class="tl-title">Pilot</div>
+            <div class="tl-desc">10 farms<br>La Trinidad</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-phase">Q1 2027</div>
+            <div class="tl-title">Scale Cordillera</div>
+            <div class="tl-desc">50 farms<br>3 municipalities</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-phase">Q3 2027</div>
+            <div class="tl-title">Premium Launch</div>
+            <div class="tl-desc">Corporate retreats<br>Overnight stays</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-phase">2028</div>
+            <div class="tl-title">National</div>
+            <div class="tl-desc">200+ farms<br>5 provinces</div>
+          </div>
+        </div>
+        <div class="metric-row reveal-item" style="margin-top:3rem;">
+          <div class="metric"><div class="metric-num">8</div><div class="metric-label">LOIs from Farms</div></div>
+          <div class="metric"><div class="metric-num">2</div><div class="metric-label">LGU Partnerships</div></div>
+          <div class="metric"><div class="metric-num">$30K</div><div class="metric-label">DTI Grant Secured</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 8: THE ASK -->
+  <div class="slide bg-crimson">
+    <div class="slide-inner">
+      <div class="center-col">
+        <div class="tag reveal-item" style="color:rgba(255,255,255,0.6);">The Ask</div>
+        <div class="hero-number reveal-item" style="color:white;">$1.5M</div>
+        <h2 class="mega reveal-item" style="font-size:clamp(1.5rem,3vw,2.2rem);">Seed round to launch 50 farms<br>across the Cordillera</h2>
+        <div class="card-grid reveal-item" style="max-width:800px; grid-template-columns: repeat(3,1fr);">
+          <div class="pitch-card" style="background:rgba(255,255,255,0.12); border-color:rgba(255,255,255,0.15);">
+            <h3>40%</h3>
+            <p>Platform development &amp; operations</p>
+          </div>
+          <div class="pitch-card" style="background:rgba(255,255,255,0.12); border-color:rgba(255,255,255,0.15);">
+            <h3>35%</h3>
+            <p>Experience kits &amp; farmer training</p>
+          </div>
+          <div class="pitch-card" style="background:rgba(255,255,255,0.12); border-color:rgba(255,255,255,0.15);">
+            <h3>25%</h3>
+            <p>Marketing &amp; team growth</p>
+          </div>
+        </div>
+        <p class="subtitle reveal-item" style="opacity:0.85; margin-top:1.5rem;">Targeting break-even at Month 18. Series A readiness by Q4 2027.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 9: TEAM -->
+  <div class="slide bg-dark">
+    <div class="slide-inner">
+      <div class="center-col">
+        <div class="tag reveal-item">The Team</div>
+        <h2 class="mega reveal-item" style="font-size:clamp(2rem,4vw,3rem);">Built by Cordillerans,<br>for Cordillerans</h2>
+        <div class="card-grid reveal-item" style="max-width:900px;">
+          <div class="pitch-card" style="text-align:center;">
+            <h3 style="font-size:1.1rem;">Ana Carino</h3>
+            <p style="color:var(--gold); opacity:1; margin-bottom:0.5rem;">CEO &amp; Co-Founder</p>
+            <p>Former Grab Philippines ops lead. Ibaloi heritage. MBA, AIM.</p>
+          </div>
+          <div class="pitch-card" style="text-align:center;">
+            <h3 style="font-size:1.1rem;">Marco Delos Santos</h3>
+            <p style="color:var(--gold); opacity:1; margin-bottom:0.5rem;">CTO &amp; Co-Founder</p>
+            <p>10 years building marketplaces. Ex-Kumu, Ex-PayMaya. Full-stack.</p>
+          </div>
+          <div class="pitch-card" style="text-align:center;">
+            <h3 style="font-size:1.1rem;">Dr. Lina Baucas</h3>
+            <p style="color:var(--gold); opacity:1; margin-bottom:0.5rem;">Head of Community</p>
+            <p>Cultural anthropologist, UP Baguio. 15 years in Cordilleran heritage preservation.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 10: VISION -->
+  <div class="slide bg-image" style="background-image: url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=1920&q=85')">
+    <div class="slide-inner">
+      <div class="center-col">
+        <div class="tag reveal-item">The Vision</div>
+        <h2 class="mega reveal-item" style="font-size:clamp(2.5rem,5vw,4rem);">Every farm<br>a <em style="font-style:italic; color:var(--gold);">destination</em></h2>
+        <p class="subtitle reveal-item" style="opacity:0.9; font-size:1.2rem;">DUYOG proves that cultural preservation and economic uplift are not competing goals. They are the same goal.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 11: LESSONS LEARNED -->
+  <div class="slide bg-dark">
+    <div class="slide-inner">
+      <div class="left-col" style="max-width:800px;">
+        <div class="tag">Lessons Learned</div>
+        <h2 class="mega" style="font-size:clamp(1.8rem,3.5vw,2.5rem);">What this journey taught us</h2>
+        <ul class="lessons-list">
+          <li>
+            <span class="lesson-num">1</span>
+            <span>A single paragraph story can contain the seed of an entire business: the Philippines, a strawberry, a ladybug, a song, and moonlight became an agritourism platform.</span>
+          </li>
+          <li>
+            <span class="lesson-num">2</span>
+            <span>The best solutions sit at the intersection of preservation and progress. Culture is not a museum exhibit; it is a living, fundable asset.</span>
+          </li>
+          <li>
+            <span class="lesson-num">3</span>
+            <span>Revenue models matter more than revenue: an 80/20 farmer-first split is not charity; it is the only way to build trust and supply at the same time.</span>
+          </li>
+          <li>
+            <span class="lesson-num">4</span>
+            <span>Physical and digital must ship together. A booking app without bamboo chairs is a brochure. An experience kit without a booking system is a warehouse.</span>
+          </li>
+          <li>
+            <span class="lesson-num">5</span>
+            <span>Every constraint in the brief (the fruit, the animal, the emoji) forced creative convergence. Good design does not come from freedom; it comes from boundaries.</span>
+          </li>
+          <li>
+            <span class="lesson-num">6</span>
+            <span>A pitch is not a document; it is a feeling. Full-bleed images, one number per slide, and silence between words do more than any bullet list.</span>
+          </li>
+          <li>
+            <span class="lesson-num">7</span>
+            <span>From story to startup in one sitting: the speed of prototyping is no longer the bottleneck. The bottleneck is asking the right question at step (b).</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- NAV DOTS -->
+<div class="slide-nav" id="slideNav"></div>
+<div class="slide-counter" id="counter">01 / 11</div>
+<div class="key-hint">Arrow keys or click to navigate</div>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const nav = document.getElementById('slideNav');
+  const counter = document.getElementById('counter');
+  let current = 0;
+
+  // Build dots
+  slides.forEach((_, i) => {
+    const dot = document.createElement('div');
+    dot.className = 'dot' + (i === 0 ? ' active' : '');
+    dot.onclick = () => goTo(i);
+    nav.appendChild(dot);
+  });
+
+  function goTo(n) {
+    slides[current].classList.remove('active');
+    nav.children[current].classList.remove('active');
+    current = (n + slides.length) % slides.length;
+    slides[current].classList.add('active');
+    nav.children[current].classList.add('active');
+    counter.textContent = String(current + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); goTo(current + 1); }
+    if (e.key === 'ArrowLeft') goTo(current - 1);
+  });
+
+  // Touch support
+  let touchStart = 0;
+  document.addEventListener('touchstart', e => touchStart = e.touches[0].clientX);
+  document.addEventListener('touchend', e => {
+    const diff = touchStart - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 50) goTo(current + (diff > 0 ? 1 : -1));
+  });
+</script>
+
+</body>
+</html>
